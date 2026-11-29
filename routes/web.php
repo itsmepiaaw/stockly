@@ -1,11 +1,11 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return view('dashboard');
-})->name('dashboard');
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::resource('categories', CategoryController::class)->except(['show']);
+Route::resource('products', ProductController::class)->except(['show']);
