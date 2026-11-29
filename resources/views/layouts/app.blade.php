@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -92,11 +91,13 @@
 
         <small class="text-uppercase text-white-50">Menu Utama</small>
 
-        <a href="#" class="active">
+        <a href="{{ url('/dashboard') }}"
+            class="{{ request()->is('dashboard') || request()->is('/') ? 'active' : '' }}">
             <i class="bi bi-grid me-2"></i> Dashboard
         </a>
 
-        <a href="#">
+        <a href="{{ url('/produk') }}"
+            class="{{ request()->is('produk*') ? 'active' : '' }}">
             <i class="bi bi-box me-2"></i> Produk
         </a>
 
@@ -104,15 +105,18 @@
             <i class="bi bi-tags me-2"></i> Kategori
         </a>
 
-        <a href="#">
+        <a href="{{ url('/barang-masuk') }}"
+            class="{{ request()->is('barang-masuk') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-in-down me-2"></i> Barang Masuk
         </a>
 
-        <a href="#">
+        <a href="{{ url('/barang-keluar') }}"
+            class="{{ request()->is('barang-keluar') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-up me-2"></i> Barang Keluar
         </a>
 
-        <a href="#">
+        <a href="{{ url('/riwayat-transaksi') }}"
+            class="{{ request()->is('riwayat-transaksi') ? 'active' : '' }}">
             <i class="bi bi-clock-history me-2"></i> Riwayat Transaksi
         </a>
     </div>
