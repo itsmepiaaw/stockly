@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,6 +28,8 @@
             top: 0;
             left: 0;
             padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
         }
 
         .brand {
@@ -67,6 +70,21 @@
             border-radius: 15px;
         }
 
+        .logout-btn {
+            color: #dce8df;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+
+        .logout-btn:hover {
+            background-color: #3d6b56;
+            color: white;
+        }
+
         @media (max-width: 768px) {
             .sidebar {
                 position: relative;
@@ -89,41 +107,62 @@
             <i class="bi bi-box-seam"></i> STOCKLY
         </div>
 
-        <small class="text-uppercase text-white-50">Menu Utama</small>
+        <small class="text-uppercase text-white-50 mb-2">Menu Utama</small>
 
-        <a href="{{ url('/dashboard') }}"
-            class="{{ request()->is('dashboard') || request()->is('/') ? 'active' : '' }}">
+        <!-- Dashboard -->
+        <a href="{{ route('dashboard') }}"
+           class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
             <i class="bi bi-grid me-2"></i> Dashboard
         </a>
 
-        <a href="{{ url('/produk') }}"
-            class="{{ request()->is('produk*') ? 'active' : '' }}">
+        <!-- Produk -->
+        <a href="{{ route('products.index') }}"
+           class="{{ request()->routeIs('products.*') ? 'active' : '' }}">
             <i class="bi bi-box me-2"></i> Produk
         </a>
 
-        <a href="#">
+        <!-- Kategori -->
+        <a href="{{ route('categories.index') }}"
+           class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">
             <i class="bi bi-tags me-2"></i> Kategori
         </a>
 
+        <!-- Barang Masuk -->
         <a href="{{ url('/barang-masuk') }}"
-            class="{{ request()->is('barang-masuk') ? 'active' : '' }}">
+           class="{{ request()->is('barang-masuk') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-in-down me-2"></i> Barang Masuk
         </a>
 
+        <!-- Barang Keluar -->
         <a href="{{ url('/barang-keluar') }}"
-            class="{{ request()->is('barang-keluar') ? 'active' : '' }}">
+           class="{{ request()->is('barang-keluar') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-up me-2"></i> Barang Keluar
         </a>
 
+        <!-- Riwayat Transaksi -->
         <a href="{{ url('/riwayat-transaksi') }}"
-            class="{{ request()->is('riwayat-transaksi') ? 'active' : '' }}">
+           class="{{ request()->is('riwayat-transaksi') ? 'active' : '' }}">
             <i class="bi bi-clock-history me-2"></i> Riwayat Transaksi
         </a>
+
+        <!-- Logout -->
+        <div class="mt-auto pt-4">
+            <hr class="border-light opacity-25">
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <button type="submit" class="logout-btn">
+                    <i class="bi bi-box-arrow-left me-2"></i> Logout
+                </button>
+            </form>
+        </div>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
 
+        <!-- Topbar -->
         <div class="topbar d-flex justify-content-between align-items-center">
             <div>
                 <h5 class="mb-1">@yield('title', 'Dashboard')</h5>
@@ -132,7 +171,7 @@
 
             <div>
                 <i class="bi bi-person-circle me-2"></i>
-                <span>Pengguna</span>
+                <span>{{ Auth::user()->name }}</span>
             </div>
         </div>
 
