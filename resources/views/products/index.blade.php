@@ -72,7 +72,7 @@
 
                             <td class="fw-semibold">{{ $product->nama_barang }}</td>
 
-                            <td>{{ $product->category->name ?? '-' }}</td>
+                            <td>{{ $product->category->nama_kategori ?? '-' }}</td>
 
                             <td>Rp {{ number_format($product->harga, 0, ',', '.') }}</td>
 

@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Kategori')
@@ -7,7 +6,6 @@
 
 <div class="container-fluid px-0">
 
-    <!-- Header halaman -->
     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
         <div>
             <h4 class="fw-bold mb-1">Manajemen Kategori</h4>
@@ -19,7 +17,6 @@
         </a>
     </div>
 
-    <!-- Notifikasi sukses -->
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
@@ -27,7 +24,6 @@
         </div>
     @endif
 
-    <!-- Notifikasi error -->
     @if(session('error'))
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ session('error') }}
@@ -35,7 +31,6 @@
         </div>
     @endif
 
-    <!-- Tabel kategori -->
     <div class="card shadow-sm p-4">
 
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
@@ -69,18 +64,9 @@
                     @forelse($categories as $category)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-
-                            <td class="fw-semibold">
-                                {{ $category->name }}
-                            </td>
-
-                            <td>
-                                {{ $category->description ?: '-' }}
-                            </td>
-
-                            <td>
-                                {{ $category->created_at->format('d/m/Y') }}
-                            </td>
+                            <td class="fw-semibold">{{ $category->nama_kategori }}</td>
+                            <td>{{ $category->deskripsi ?: '-' }}</td>
+                            <td>{{ $category->created_at->format('d/m/Y') }}</td>
 
                             <td class="text-center">
                                 <a href="{{ route('categories.edit', $category->id) }}"
@@ -92,7 +78,7 @@
                                 <form action="{{ route('categories.destroy', $category->id) }}"
                                       method="POST"
                                       class="d-inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus kategori {{ $category->name }}?')">
+                                      onsubmit="return confirm('Yakin ingin menghapus kategori {{ $category->nama_kategori }}?')">
                                     @csrf
                                     @method('DELETE')
 
@@ -124,7 +110,6 @@
     </div>
 </div>
 
-<!-- Pencarian kategori di tabel -->
 <script>
     document.getElementById('searchCategory').addEventListener('input', function () {
         const keyword = this.value.toLowerCase();
@@ -138,4 +123,3 @@
 </script>
 
 @endsection
-

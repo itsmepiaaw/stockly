@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Barang;
 use App\Models\Transaksi;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class TransaksiController extends Controller
 {
@@ -25,7 +26,7 @@ class TransaksiController extends Controller
 
     public function riwayat()
     {
-        $transaksis = Transaksi::with('barang')
+        $transaksis = Transaksi::with(['barang', 'user'])
             ->orderBy('tanggal', 'desc')
             ->orderBy('created_at', 'desc')
             ->get();
@@ -50,6 +51,7 @@ class TransaksiController extends Controller
 
             Transaksi::create([
                 'barang_id' => $barang->id,
+        'user_id' => Auth::id(),
                 'jenis' => 'masuk',
                 'jumlah' => $request->jumlah,
                 'tanggal' => $request->tanggal,
@@ -82,6 +84,7 @@ class TransaksiController extends Controller
 
             Transaksi::create([
                 'barang_id' => $barang->id,
+        'user_id' => Auth::id(),
                 'jenis' => 'keluar',
                 'jumlah' => $request->jumlah,
                 'tanggal' => $request->tanggal,

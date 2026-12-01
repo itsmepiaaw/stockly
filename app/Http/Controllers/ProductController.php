@@ -18,7 +18,7 @@ class ProductController extends Controller
 
     public function create()
     {
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::orderBy('nama_kategori')->get();
 
         return view('products.create', compact('categories'));
     }
@@ -26,7 +26,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'category_id' => ['required', 'exists:categories,id'],
+            'category_id' => ['required', 'exists:kategoris,id'],
             'name' => ['required', 'string', 'max:255'],
             'sku' => ['required', 'string', 'max:100', 'unique:barangs,kode_barang'],
             'price' => ['required', 'numeric', 'min:0'],
@@ -36,7 +36,7 @@ class ProductController extends Controller
         ]);
 
         Barang::create([
-            'category_id' => $validated['category_id'],
+            'kategori_id' => $validated['category_id'],
             'nama_barang' => $validated['name'],
             'kode_barang' => $validated['sku'],
             'harga' => $validated['price'],
@@ -51,7 +51,7 @@ class ProductController extends Controller
 
     public function edit(Barang $product)
     {
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::orderBy('nama_kategori')->get();
 
         return view('products.edit', compact('product', 'categories'));
     }
@@ -59,7 +59,7 @@ class ProductController extends Controller
     public function update(Request $request, Barang $product)
     {
         $validated = $request->validate([
-            'category_id' => ['required', 'exists:categories,id'],
+            'category_id' => ['required', 'exists:kategoris,id'],
             'name' => ['required', 'string', 'max:255'],
             'sku' => [
                 'required',
@@ -74,7 +74,7 @@ class ProductController extends Controller
         ]);
 
         $product->update([
-            'category_id' => $validated['category_id'],
+            'kategori_id' => $validated['category_id'],
             'nama_barang' => $validated['name'],
             'kode_barang' => $validated['sku'],
             'harga' => $validated['price'],

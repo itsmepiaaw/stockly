@@ -68,8 +68,8 @@
 
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}"
-                                {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
+                                {{ old('category_id', $product->kategori_id) == $category->id ? 'selected' : '' }}>
+                                {{ $category->nama_kategori }}
                             </option>
                         @endforeach
                     </select>

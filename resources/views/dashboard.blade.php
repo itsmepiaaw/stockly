@@ -101,7 +101,7 @@
                             <tr>
                                <td class="fw-semibold">{{ $product->nama_barang }}</td>
                                 <td>{{ $product->kode_barang }}</td>
-                                <td>{{ $product->category->name ?? '-' }}</td>
+                                <td>{{ $product->category->nama_kategori ?? '-' }}</td>
                                 <td>{{ $product->stok }}</td>
                                 <td>
                                     @if($product->stok <= 5)

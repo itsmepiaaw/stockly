@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Category;
@@ -10,7 +11,6 @@ class CategoryController extends Controller
     public function index()
     {
         $categories = Category::latest()->get();
-
         return view('categories.index', compact('categories'));
     }
 
@@ -22,12 +22,12 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
-            'description' => ['nullable', 'string'],
+            'nama_kategori' => ['required', 'string', 'max:255', 'unique:kategoris,nama_kategori'],
+            'deskripsi' => ['nullable', 'string'],
         ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'name.unique' => 'Nama kategori sudah digunakan.',
-            'name.max' => 'Nama kategori maksimal 255 karakter.',
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'nama_kategori.unique' => 'Nama kategori sudah digunakan.',
+            'nama_kategori.max' => 'Nama kategori maksimal 255 karakter.',
         ]);
 
         Category::create($validated);
@@ -44,17 +44,17 @@ class CategoryController extends Controller
     public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'name' => [
+            'nama_kategori' => [
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('categories', 'name')->ignore($category->id),
+                Rule::unique('kategoris', 'nama_kategori')->ignore($category->id),
             ],
-            'description' => ['nullable', 'string'],
+            'deskripsi' => ['nullable', 'string'],
         ], [
-            'name.required' => 'Nama kategori wajib diisi.',
-            'name.unique' => 'Nama kategori sudah digunakan.',
-            'name.max' => 'Nama kategori maksimal 255 karakter.',
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+            'nama_kategori.unique' => 'Nama kategori sudah digunakan.',
+            'nama_kategori.max' => 'Nama kategori maksimal 255 karakter.',
         ]);
 
         $category->update($validated);

@@ -16,6 +16,7 @@
                         <th>Tanggal</th>
                         <th>Kode Barang</th>
                         <th>Nama Barang</th>
+			<th>Pengguna</th>
                         <th>Jenis</th>
                         <th>Jumlah</th>
                         <th>Keterangan</th>
@@ -29,6 +30,7 @@
                             <td>{{ \Carbon\Carbon::parse($transaksi->tanggal)->format('d/m/Y') }}</td>
                             <td>{{ $transaksi->barang->kode_barang ?? '-' }}</td>
                             <td>{{ $transaksi->barang->nama_barang ?? '-' }}</td>
+			    <td>{{ $transaksi->user->name ?? '-' }}</td>
 
                             <td>
                                 @if($transaksi->jenis == 'masuk')
@@ -43,7 +45,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="text-center">
+                            <td colspan="8" class="text-center">
                                 Belum ada transaksi.
                             </td>
                         </tr>
