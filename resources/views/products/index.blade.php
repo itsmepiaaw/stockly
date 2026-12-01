@@ -24,6 +24,13 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     <div class="card shadow-sm p-4">
 
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
@@ -51,7 +58,7 @@
                         <th>Kategori</th>
                         <th>Harga</th>
                         <th>Stok</th>
-                        <th>Stok Minimum</th>
+                        <th>Satuan</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -61,27 +68,27 @@
                         <tr>
                             <td>{{ $loop->iteration }}</td>
 
-                            <td>{{ $product->sku }}</td>
+                            <td>{{ $product->kode_barang }}</td>
 
-                            <td class="fw-semibold">{{ $product->name }}</td>
+                            <td class="fw-semibold">{{ $product->nama_barang }}</td>
 
-                            <td>{{ $product->category->name }}</td>
+                            <td>{{ $product->category->nama_kategori ?? '-' }}</td>
 
-                            <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
+                            <td>Rp {{ number_format($product->harga, 0, ',', '.') }}</td>
 
                             <td>
-                                @if($product->stock <= $product->minimum_stock)
+                                @if($product->stok <= 5)
                                     <span class="badge bg-danger">
-                                        {{ $product->stock }}
+                                        {{ $product->stok }}
                                     </span>
                                 @else
                                     <span class="badge bg-success">
-                                        {{ $product->stock }}
+                                        {{ $product->stok }}
                                     </span>
                                 @endif
                             </td>
 
-                            <td>{{ $product->minimum_stock }}</td>
+                            <td>{{ $product->satuan }}</td>
 
                             <td class="text-center">
                                 <a href="{{ route('products.edit', $product->id) }}"
@@ -93,7 +100,7 @@
                                 <form action="{{ route('products.destroy', $product->id) }}"
                                       method="POST"
                                       class="d-inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus produk {{ $product->name }}?')">
+                                      onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
                                     @csrf
                                     @method('DELETE')
 

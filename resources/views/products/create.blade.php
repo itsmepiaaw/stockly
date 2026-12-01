@@ -39,7 +39,7 @@
                 <!-- Kode Produk -->
                 <div class="col-md-6 mb-3">
                     <label for="sku" class="form-label fw-semibold">
-                        Kode Produk (SKU) <span class="text-danger">*</span>
+                        Kode Produk <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
@@ -68,7 +68,7 @@
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}"
                                 {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
+                                {{ $category->nama_kategori }}
                             </option>
                         @endforeach
                     </select>
@@ -117,21 +117,20 @@
                     @enderror
                 </div>
 
-                <!-- Stok Minimum -->
+                <!-- Satuan -->
                 <div class="col-md-6 mb-3">
-                    <label for="minimum_stock" class="form-label fw-semibold">
-                        Stok Minimum <span class="text-danger">*</span>
+                    <label for="satuan" class="form-label fw-semibold">
+                        Satuan <span class="text-danger">*</span>
                     </label>
 
-                    <input type="number"
-                           name="minimum_stock"
-                           id="minimum_stock"
-                           class="form-control @error('minimum_stock') is-invalid @enderror"
-                           placeholder="Contoh: 5"
-                           min="0"
-                           value="{{ old('minimum_stock', 5) }}">
+                    <input type="text"
+                           name="satuan"
+                           id="satuan"
+                           class="form-control @error('satuan') is-invalid @enderror"
+                           placeholder="Contoh: pcs, unit, box"
+                           value="{{ old('satuan') }}">
 
-                    @error('minimum_stock')
+                    @error('satuan')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>

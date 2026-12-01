@@ -17,34 +17,34 @@
             @csrf
 
             <div class="mb-3">
-                <label for="name" class="form-label fw-semibold">
+                <label for="nama_kategori" class="form-label fw-semibold">
                     Nama Kategori <span class="text-danger">*</span>
                 </label>
 
                 <input type="text"
-                       name="name"
-                       id="name"
-                       class="form-control @error('name') is-invalid @enderror"
+                       name="nama_kategori"
+                       id="nama_kategori"
+                       class="form-control @error('nama_kategori') is-invalid @enderror"
                        placeholder="Contoh: Elektronik"
-                       value="{{ old('name') }}">
+                       value="{{ old('nama_kategori') }}">
 
-                @error('name')
+                @error('nama_kategori')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
 
             <div class="mb-4">
-                <label for="description" class="form-label fw-semibold">
+                <label for="deskripsi" class="form-label fw-semibold">
                     Deskripsi
                 </label>
 
-                <textarea name="description"
-                          id="description"
-                          class="form-control @error('description') is-invalid @enderror"
+                <textarea name="deskripsi"
+                          id="deskripsi"
+                          class="form-control @error('deskripsi') is-invalid @enderror"
                           rows="4"
-                          placeholder="Masukkan deskripsi kategori (opsional)">{{ old('description') }}</textarea>
+                          placeholder="Masukkan deskripsi kategori (opsional)">{{ old('deskripsi') }}</textarea>
 
-                @error('description')
+                @error('deskripsi')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>

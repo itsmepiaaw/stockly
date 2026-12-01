@@ -99,13 +99,12 @@
                     <tbody>
                         @foreach($recentProducts as $product)
                             <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td class="fw-semibold">{{ $product->name }}</td>
-                                <td>{{ $product->sku }}</td>
-                                <td>{{ $product->category->name }}</td>
-                                <td>{{ $product->stock }}</td>
+                               <td class="fw-semibold">{{ $product->nama_barang }}</td>
+                                <td>{{ $product->kode_barang }}</td>
+                                <td>{{ $product->category->nama_kategori ?? '-' }}</td>
+                                <td>{{ $product->stok }}</td>
                                 <td>
-                                    @if($product->stock <= $product->minimum_stock)
+                                    @if($product->stok <= 5)
                                         <span class="badge bg-danger">Stok Menipis</span>
                                     @else
                                         <span class="badge bg-success">Stok Aman</span>

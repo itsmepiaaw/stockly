@@ -1,4 +1,4 @@
-```blade
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -127,16 +127,21 @@
             <i class="bi bi-tags me-2"></i> Kategori
         </a>
 
-        <!-- Menu Anggota 2 -->
-        <a href="#">
+        <!-- Barang Masuk -->
+        <a href="{{ url('/barang-masuk') }}"
+           class="{{ request()->is('barang-masuk') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-in-down me-2"></i> Barang Masuk
         </a>
 
-        <a href="#">
+        <!-- Barang Keluar -->
+        <a href="{{ url('/barang-keluar') }}"
+           class="{{ request()->is('barang-keluar') ? 'active' : '' }}">
             <i class="bi bi-box-arrow-up me-2"></i> Barang Keluar
         </a>
 
-        <a href="#">
+        <!-- Riwayat Transaksi -->
+        <a href="{{ url('/riwayat-transaksi') }}"
+           class="{{ request()->is('riwayat-transaksi') ? 'active' : '' }}">
             <i class="bi bi-clock-history me-2"></i> Riwayat Transaksi
         </a>
 
@@ -179,4 +184,3 @@
 
 </body>
 </html>
-```

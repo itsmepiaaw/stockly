@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
+use App\Models\Barang;
 use App\Models\Category;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $totalProducts = Product::count();
+        $totalProducts = Barang::count();
         $totalCategories = Category::count();
-        $totalStock = Product::sum('stock');
+        $totalStock = Barang::sum('stok');
 
-        $lowStockProducts = Product::whereColumn('stock', '<=', 'minimum_stock')->count();
+        $lowStockProducts = Barang::where('stok', '<=', 5)->count();
 
-        $recentProducts = Product::with('category')
+        $recentProducts = Barang::with('category')
             ->latest()
             ->take(5)
             ->get();
