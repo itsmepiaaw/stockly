@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Edit Produk')
@@ -29,14 +30,14 @@
                            name="name"
                            id="name"
                            class="form-control @error('name') is-invalid @enderror"
-                           value="{{ old('name', $product->name) }}">
+                           value="{{ old('name', $product->nama_barang) }}">
 
                     @error('name')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
-                <!-- SKU -->
+                <!-- Kode Produk -->
                 <div class="col-md-6 mb-3">
                     <label for="sku" class="form-label fw-semibold">
                         Kode Produk (SKU) <span class="text-danger">*</span>
@@ -46,7 +47,7 @@
                            name="sku"
                            id="sku"
                            class="form-control @error('sku') is-invalid @enderror"
-                           value="{{ old('sku', $product->sku) }}">
+                           value="{{ old('sku', $product->kode_barang) }}">
 
                     @error('sku')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -90,7 +91,7 @@
                            class="form-control @error('price') is-invalid @enderror"
                            min="0"
                            step="0.01"
-                           value="{{ old('price', $product->price) }}">
+                           value="{{ old('price', $product->harga) }}">
 
                     @error('price')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -108,27 +109,26 @@
                            id="stock"
                            class="form-control @error('stock') is-invalid @enderror"
                            min="0"
-                           value="{{ old('stock', $product->stock) }}">
+                           value="{{ old('stock', $product->stok) }}">
 
                     @error('stock')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
 
-                <!-- Stok Minimum -->
+                <!-- Satuan -->
                 <div class="col-md-6 mb-3">
-                    <label for="minimum_stock" class="form-label fw-semibold">
-                        Stok Minimum <span class="text-danger">*</span>
+                    <label for="satuan" class="form-label fw-semibold">
+                        Satuan <span class="text-danger">*</span>
                     </label>
 
-                    <input type="number"
-                           name="minimum_stock"
-                           id="minimum_stock"
-                           class="form-control @error('minimum_stock') is-invalid @enderror"
-                           min="0"
-                           value="{{ old('minimum_stock', $product->minimum_stock) }}">
+                    <input type="text"
+                           name="satuan"
+                           id="satuan"
+                           class="form-control @error('satuan') is-invalid @enderror"
+                           value="{{ old('satuan', $product->satuan) }}">
 
-                    @error('minimum_stock')
+                    @error('satuan')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
@@ -142,7 +142,7 @@
                     <textarea name="description"
                               id="description"
                               class="form-control @error('description') is-invalid @enderror"
-                              rows="3">{{ old('description', $product->description) }}</textarea>
+                              rows="3">{{ old('description', $product->deskripsi) }}</textarea>
 
                     @error('description')
                         <div class="invalid-feedback">{{ $message }}</div>

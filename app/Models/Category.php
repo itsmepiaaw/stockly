@@ -10,4 +10,9 @@ class Category extends Model
         'name',
         'description',
     ];
+
+    public function barangs()
+    {
+        return $this->hasMany(Barang::class);
+    }
 }
