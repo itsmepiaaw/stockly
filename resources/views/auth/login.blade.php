@@ -7,7 +7,6 @@
     <title>Login | STOCKLY</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
@@ -83,6 +82,7 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
 
+            <!-- Email -->
             <div class="mb-3">
                 <label for="email" class="form-label fw-semibold">Email</label>
                 <input
@@ -97,18 +97,33 @@
                 >
             </div>
 
+            <!-- Password -->
             <div class="mb-4">
                 <label for="password" class="form-label fw-semibold">Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    id="password"
-                    class="form-control"
-                    placeholder="Masukkan password"
-                    required
-                >
+
+                <div class="input-group">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        id="togglePassword"
+                        aria-label="Tampilkan password"
+                        title="Tampilkan password"
+                    >
+                        <i class="bi bi-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
             </div>
 
+            <!-- Ingat Saya -->
             <div class="form-check mb-4">
                 <input
                     type="checkbox"
@@ -121,6 +136,7 @@
                 </label>
             </div>
 
+            <!-- Tombol Login -->
             <button type="submit" class="btn btn-stockly w-100 py-2">
                 <i class="bi bi-box-arrow-in-right me-1"></i>
                 Login
@@ -133,6 +149,32 @@
         </div>
 
     </div>
+
+    <!-- JavaScript Toggle Password -->
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+
+        togglePassword.addEventListener('click', function () {
+            const isPassword = passwordInput.type === 'password';
+
+            passwordInput.type = isPassword ? 'text' : 'password';
+
+            eyeIcon.classList.toggle('bi-eye');
+            eyeIcon.classList.toggle('bi-eye-slash');
+
+            togglePassword.setAttribute(
+                'aria-label',
+                isPassword ? 'Sembunyikan password' : 'Tampilkan password'
+            );
+
+            togglePassword.setAttribute(
+                'title',
+                isPassword ? 'Sembunyikan password' : 'Tampilkan password'
+            );
+        });
+    </script>
 
 </body>
 </html>
